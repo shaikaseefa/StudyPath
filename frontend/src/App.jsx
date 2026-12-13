@@ -9,7 +9,10 @@ import MockTests from "./pages/MockTests.jsx";
 import MyProgress from "./pages/MyProgress.jsx";
 import Library from "./pages/Library.jsx";
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+
+const API_URL = `${API_BASE_URL}/api`;
 
 const quickAccess = [
   { icon: "🤖", title: "Ask AI Teacher", link: "AI Teacher" },

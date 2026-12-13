@@ -19,7 +19,10 @@ import {
 } from "lucide-react";
 import "./MockTests.css";
 
-const API_URL = "http://127.0.0.1:8000/api/mock-tests";
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+
+const API_URL = `${API_BASE_URL}/api/mock-tests`;
 
 async function apiRequest(endpoint, options = {}) {
   const response = await fetch(`${API_URL}${endpoint}`, {

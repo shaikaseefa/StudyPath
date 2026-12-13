@@ -25,9 +25,13 @@ import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css";
 import "./AITeacher.css";
 
-const API_URL = "http://127.0.0.1:8000/api/learning";
-const AI_API_URL = "http://127.0.0.1:8000/api/ai/ask/stream";
-const TTS_API_URL = "http://127.0.0.1:8000/api/tts/stream";
+// Production backend hosted on Render
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+
+const API_URL = `${API_BASE_URL}/api/learning`;
+const AI_API_URL = `${API_BASE_URL}/api/ai/ask/stream`;
+const TTS_API_URL = `${API_BASE_URL}/api/tts/stream`;
 
 const supportedLanguages = [
   "English",
@@ -323,7 +327,6 @@ function AITeacher({ onNavigate }) {
 
     loadProfile();
 
-    // Also update the profile if another browser tab changes it.
     window.addEventListener("focus", loadProfile);
 
     return () => {
